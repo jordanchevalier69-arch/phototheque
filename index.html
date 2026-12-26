@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photothèque, télécharger</title>
+<meta name="description" content="Range les photos et vidéos de ton téléphone sur ton ordinateur, et regarde-les de partout.">
+<meta name="theme-color" content="#1B201D">
+<link rel="icon" href="icone.png">
+<style>/* les polices sont à côté de la page (licences.txt) : rien n'est demandé à un autre site pour l'afficher */
+@font-face{font-family:"Red Hat Display";font-weight:300 900;font-display:swap;src:url(police-titre.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:300 700;font-display:swap;src:url(police-texte.woff2) format("woff2")}
+*{box-sizing:border-box}
+:root{--fond:#1B201D;--bloc:#242A26;--bloc2:#2E3530;--encre:#E7ECE8;--doux:#A3B0A8;--fort:#9FC5A8;--surfort:#142019;--titre:"Red Hat Display",system-ui,sans-serif;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--fond);color:var(--encre);font:400 1.1rem/1.45 "Red Hat Text",system-ui,sans-serif;display:grid;align-content:center;padding:2.5rem 1.4rem}
+main{width:100%;max-width:62rem;margin:0 auto;display:grid;gap:2.5rem;grid-template-columns:minmax(0,1fr)}
+h1,h2,p,ol{margin:0}h1{font:600 clamp(2.1rem,5vw,3.4rem)/1.06 var(--titre);letter-spacing:-.025em;text-wrap:balance}h2{font:600 1.4rem/1.2 var(--titre)}
+.nom{font:600 1.15rem var(--titre);color:var(--fort);display:flex;align-items:center;gap:.6rem}.nom img{width:2.2rem;height:2.2rem;border-radius:.6rem}
+.dit{display:grid;gap:1.2rem;align-content:center;justify-items:start}.pt{color:var(--doux);font-size:1rem}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:3.7rem;padding:.7rem 2rem;border-radius:16px;background:var(--fort);color:var(--surfort);font:700 1.2rem var(--titre);text-decoration:none;transition:transform .12s}.b:hover{background:#b1d3b9}.b:active{transform:scale(.97)}
+.autre{color:var(--fort);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:2.9rem}
+:focus-visible{outline:3px solid var(--fort);outline-offset:3px}
+svg{width:100%;max-width:26rem;justify-self:center;overflow:visible}
+.aide{background:var(--bloc);border-radius:20px;padding:1.4rem 1.5rem;display:grid;gap:.9rem}.aide ol{padding-left:1.4rem;display:grid;gap:.7rem}.aide b,.pt b{font-weight:600}.pt b{color:var(--encre);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (min-width:860px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4rem}.aide{grid-column:1/-1}}
+@media (max-width:859px){body{align-content:start;padding-top:1.6rem}svg{order:-1;max-width:15rem}.b{width:100%}.dit{justify-items:stretch}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="dit">
+    <p class="nom"><img src="icone.png" alt="">Photothèque</p>
+    <h1>Toutes tes photos et vidéos, enfin rangées</h1>
+    <p>Ton téléphone les envoie sur ton ordinateur. Elles s'y rangent toutes seules, et tu les regardes de partout.</p>
+    <a class="b" id="premier" href="https://github.com/jordanchevalier69-arch/phototheque/releases/latest/download/Installer-la-phototheque.exe" data-mo="273" download>Télécharger</a>
+    <p class="pt" id="detail">Pour ordinateur Windows. Gratuit, sans compte à créer.</p>
+    <p class="pt">Déjà installée ? Elle se met à jour, tes photos et tes réglages restent en place.</p>
+    <a class="autre" id="second" href="https://github.com/jordanchevalier69-arch/phototheque/releases/latest/download/phototheque.apk" data-mo="19" download>Pour mon téléphone Android</a>
+    <p class="pt" id="ailleurs" hidden>Ouvre cette page sur ton ordinateur, à l'adresse <b id="ici"></b></p>
+  </div>
+  <svg viewBox="0 0 270 270" role="img" aria-label="Des photos bien rangées"></svg>
+  <section class="aide" id="aideOrdi" hidden>
+    <h2>Windows va peut-être hésiter, c'est normal</h2>
+    <p>Il ne connaît pas encore ce programme, car il vient d'un particulier et pas d'une grande société.</p>
+    <ol>
+      <li>Si ton navigateur hésite à garder le fichier, choisis de le <b>conserver</b>.</li>
+      <li>Ouvre le fichier. Si Windows affiche « Windows a protégé votre ordinateur », clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</li>
+      <li>Clique sur <b>Installer</b> (ou <b>Mettre à jour</b> si tu l'as déjà). La photothèque s'ouvre et te guide pour la suite.</li>
+    </ol>
+    <p class="pt">Si Windows bloque sans te laisser le choix, ne change aucun réglage : préviens la personne qui t'a donné cette adresse.</p>
+  </section>
+  <section class="aide" id="aide" hidden>
+    <h2>Ton téléphone va hésiter, c'est normal</h2>
+    <p>Il ne connaît pas encore cette appli, car elle ne vient pas du Play Store.</p>
+    <ol>
+      <li>S'il dit que le fichier peut être dangereux, choisis de le <b>télécharger quand même</b>.</li>
+      <li>Ouvre le fichier. S'il demande l'autorisation d'installer une appli venue d'Internet, <b>accepte</b>, puis reviens en arrière.</li>
+      <li>Touche <b>Installer</b> (ou <b>Mettre à jour</b> si tu l'as déjà), puis <b>Ouvrir</b>. L'appli te guide pour la suite.</li>
+    </ol>
+    <p class="pt">Sur un Samsung, l'installation peut être refusée. Dans les réglages, cherche « Blocage automatique » et coupe-le. Rallume-le juste après.</p>
+  </section>
+</main>
+<script>
+const CO = ['#9FC5A8', '#E2C77E', '#7FA9BC', '#D9826F'];
+document.querySelector('svg').innerHTML = [...Array(9)].map((_, k) => `<g transform="translate(${(k % 3) * 92} ${Math.floor(k / 3) * 92}) scale(2)"><rect width="42" height="42" rx="7" fill="${CO[(k * 3 + Math.floor(k / 3)) % 4]}"/><circle cx="31" cy="12" r="4" fill="#fff9"/><path d="M0 34 12 20l9 10 6-7 15 14v0a7 7 0 0 1-7 5H7a7 7 0 0 1-7-7Z" fill="#14201966"/></g>`).join('');
+const un = document.getElementById('premier'), deux = document.getElementById('second'), detail = document.getElementById('detail'), aide = document.getElementById('aide'), aideOrdi = document.getElementById('aideOrdi'), ailleurs = document.getElementById('ailleurs');
+const montrer = quoi => { for (const x of [aide, aideOrdi]) x.hidden = x !== quoi; if (quoi.getBoundingClientRect().top > innerHeight - 160) quoi.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+if (/Android/i.test(navigator.userAgent)) {          // sur le téléphone, c'est l'appli du téléphone qui passe devant ; le fichier de l'ordinateur n'y servirait à rien
+  un.href = deux.getAttribute('href'); un.dataset.mo = deux.dataset.mo || ''; un.textContent = 'Pour mon téléphone';
+  deux.textContent = 'Pour mon ordinateur Windows'; deux.href = '#ailleurs'; deux.removeAttribute('download');
+  document.getElementById('ici').textContent = location.host + location.pathname.replace(/\/(index\.html)?$/, '');
+  deux.addEventListener('click', e => { e.preventDefault(); ailleurs.hidden = false; });
+  detail.textContent = 'Pour téléphone Android 13 ou plus récent. Gratuit, sans compte à créer.'; aide.hidden = false;
+} else { un.addEventListener('click', () => montrer(aideOrdi)); deux.addEventListener('click', () => montrer(aide)); }
+// la taille est écrite dans la page quand elle est publiée ; pendant une répétition, on la demande
+const taille = mo => { if (mo) detail.textContent += ` ${mo} Mo à télécharger.`; };
+if (un.dataset.mo) taille(un.dataset.mo); else fetch(un.href, { method: 'HEAD' }).then(r => { const o = +r.headers.get('content-length'); if (r.ok && o) taille(Math.round(o / 1e6)); }).catch(() => {});
+</script>
+</body>
+</html>
