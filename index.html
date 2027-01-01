@@ -20,13 +20,12 @@ h1,h2,p,ol{margin:0}h1{font:600 clamp(2rem,4.6vw,3.3rem)/1.06 var(--titre);lette
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:3.7rem;padding:.7rem 2rem;border-radius:16px;background:var(--fort);color:var(--surfort);font:700 1.2rem var(--titre);text-decoration:none;transition:transform .12s}.b:hover{background:#b1d3b9}.b:active{transform:scale(.97)}
 .autre{color:var(--fort);font-weight:600;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:2.9rem}
 :focus-visible{outline:3px solid var(--fort);outline-offset:3px}
-.film{width:100%;max-width:34rem;justify-self:center}.film svg{display:block;width:100%;aspect-ratio:1;border-radius:24px;background:#151A17}.film text{font-family:var(--titre);font-weight:600}
-.phrase{position:relative;min-height:3.8rem;margin-top:.8rem;font:600 1.35rem/1.25 var(--titre);text-align:center;text-wrap:balance}.phrase span{position:absolute;inset:0;opacity:0}
-.tete{display:flex;align-items:center;gap:1rem}.barre{flex:1;height:3px;border-radius:2px;background:var(--bloc2);overflow:hidden}.barre i{display:block;height:100%;background:var(--fort);transform-origin:left;transform:scaleX(0)}.jeu{border:0;background:none;min-height:2.75rem;min-width:4.4rem;padding:0;color:var(--doux);font:600 1rem var(--titre);cursor:pointer;text-align:right}.jeu:hover{color:var(--encre)}
+.film{width:100%;max-width:34rem;justify-self:center}.film svg{display:block;width:100%;aspect-ratio:1;border-radius:24px;background:#151A17}.film text{font-family:var(--titre);font-weight:600}.film .mot text{font-weight:700;letter-spacing:-.02em}
+.tete{display:flex;margin-top:.5rem;align-items:center;gap:1rem}.barre{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:2.75rem;margin:0;background:none;cursor:pointer;touch-action:pan-y}.barre::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--fort) calc(var(--p,0)*100%),var(--bloc2) 0)}.barre::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--fort) calc(var(--p,0)*100%),var(--bloc2) 0)}.barre::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--fort);border:0}.barre::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--fort);border:0}.jeu{border:0;background:none;min-height:2.75rem;min-width:4.4rem;padding:0;color:var(--doux);font:600 1rem var(--titre);cursor:pointer;text-align:right}.jeu:hover{color:var(--encre)}
 .aide{background:var(--bloc);border-radius:20px;padding:1.4rem 1.5rem;display:grid;gap:.9rem}.aide ol{padding-left:1.4rem;display:grid;gap:.7rem}.aide b,.pt b{font-weight:600}.pt b{color:var(--encre);overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media (min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:4rem}main>*{grid-column:1;justify-self:start}.film{grid-column:2;grid-row:1/10;justify-self:center}.aide{grid-column:1/-1;justify-self:stretch;margin-top:1.4rem}}
-@media (max-width:859px){body{align-content:start;padding-top:1.2rem}h1{font-size:1.75rem}.b{width:100%}.sous{display:none}.phrase{font-size:1.2rem}}
+@media (max-width:859px){body{align-content:start;padding-top:1.2rem}h1{font-size:1.75rem}.b{width:100%}.sous{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -35,7 +34,7 @@ h1,h2,p,ol{margin:0}h1{font:600 clamp(2rem,4.6vw,3.3rem)/1.06 var(--titre);lette
   <p class="nom"><img src="icone.png" alt="">Photothèque</p>
   <h1>Toutes tes photos et vidéos, enfin rangées</h1>
   <p class="sous">Ton téléphone les envoie sur ton ordinateur. Elles s'y rangent toutes seules, et tu les regardes de partout.</p>
-  <div class="film"><svg viewBox="0 0 800 800" role="img"></svg><div class="phrase"></div><div class="tete"><div class="barre"><i></i></div><button class="jeu" type="button">Lire</button></div></div>
+  <div class="film"><svg viewBox="0 0 800 800" role="img"></svg><div class="tete"><input class="barre" type="range" min="0" max="1000" step="1" value="0" aria-label="Avancer ou reculer dans le film"><button class="jeu" type="button">Lire</button></div></div>
   <a class="b" id="premier" href="https://github.com/jordanchevalier69-arch/phototheque/releases/latest/download/Installer-la-phototheque.exe" data-mo="273" download>Télécharger</a>
   <p class="pt" id="detail">Pour ordinateur Windows. Gratuit, sans compte à créer.</p>
   <p class="pt">Déjà installée ? Elle se met à jour, tes photos et tes réglages restent en place.</p>
